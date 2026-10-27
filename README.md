@@ -5,17 +5,16 @@ This is a simple Python project that follows five main stages: collect data, cle
 - Logistic Regression as a traditional machine learning baseline
 - Artificial Neural Network as a neural network approach
 
-At the end, the script displays each model's accuracy, confusion matrix, and the ANN training curves.
+At the end, the project displays each model's accuracy and saves the confusion
+matrices and ANN training curves as image files.
 
 ## Main Workflow
 
-The project is organized into five core stages:
+The project is organized into simple Python modules:
 
-1. Collect data from the Open-Meteo API
-2. Clean and validate the raw dataset
-3. Perform EDA with summary statistics and visualizations
-4. Train a traditional ML model using Logistic Regression
-5. Train an ANN model and compare the results
+- `data_utils.py`: API fetching, cleaning, feature engineering, and EDA plots
+- `model_utils.py`: data splitting, model training, evaluation, and model plots
+- `main.py`: orchestrates the complete workflow
 
 ## Project Idea
 
@@ -61,23 +60,24 @@ pip install requests pandas numpy seaborn matplotlib scipy scikit-learn tensorfl
 
 ## How to Run
 
-Run the main script:
+Run the project:
 
 ```bash
-python weather_classification_ml_vs_ann.py
+python main.py
 ```
 
-## Files Generated Automatically
+## Generated Files
 
-When the script runs, it saves several CSV files in the same folder:
+When the project runs, it saves CSV files in `data/`:
 
-- `weather_raw.csv`
-- `weather_data_cleaned.csv`
-- `weather_model_dataset.csv`
-- `weather_train.csv`
-- `weather_test.csv`
+- `data/weather_raw.csv`
+- `data/weather_data_cleaned.csv`
+- `data/weather_model_dataset.csv`
+- `data/weather_train.csv`
+- `data/weather_test.csv`
 
-## Expected Output
+The EDA plots, confusion matrices, and ANN learning curves are saved in
+`plots/`.
 
 During execution, the script will display:
 
@@ -85,13 +85,14 @@ During execution, the script will display:
 - Target class distribution
 - Logistic Regression results
 - ANN results
-- Confusion matrix for each model
-- Loss and accuracy curves for the neural network
+- Saved confusion matrix for each model
+- Saved loss and accuracy curves for the neural network
 
 ## Notes
 
-- The project uses `matplotlib.pyplot.show()`, so plots may open in separate windows when running locally.
-- If the API request fails, data collection will not complete.
+- The scaler is fitted only on the training split to prevent data leakage.
+- API failures are reported for each city; the program stops clearly if no city
+  returns data.
 
 ## License
 
